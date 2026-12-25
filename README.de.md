@@ -7,7 +7,7 @@ Arch-Linux-Paket mit dem Programm von [ntfy](https://ntfy.sh) (Push-Nachrichten 
 
 Voraussetzung: die Paketquelle p94, eingerichtet mit dem Paket `p94-client` ([p94-repo](https://github.com/Weegee/p94-repo)).
 
-1. Paket installieren (vor dem ersten Release nicht geprüft):
+1. Paket installieren:
 
    ```fish
    sudo pacman -S p94/ntfysh

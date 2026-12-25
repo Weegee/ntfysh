@@ -7,7 +7,7 @@ Arch Linux package of the upstream binary of [ntfy](https://ntfy.sh) (push notif
 
 Requirement: the package repository p94, set up with the package `p94-client` ([p94-repo](https://github.com/Weegee/p94-repo)).
 
-1. Install the package (not tested before the first release):
+1. Install the package:
 
    ```fish
    sudo pacman -S p94/ntfysh
