@@ -53,3 +53,7 @@ sudo systemctl enable --now ntfy
 ## Updates
 
 Eine neue Upstream-Version braucht ein neues Release dieses Pakets. Der Bau vergleicht den Download mit einer festen SHA256-Summe und der Prüfsummenliste von Upstream; eine Signatur veröffentlicht Upstream nicht. ntfy steht unter Apache-2.0 oder GPL-2.0, die Paketierung unter GPL-3.0-or-later. Änderungen: [CHANGELOG.md](CHANGELOG.md).
+
+## Mit einem LLM erstellt
+
+Claude, ein großes Sprachmodell (LLM) von Anthropic, hat die Paketierung und ihre Doku geschrieben. ntfy selbst stammt von seinen Autoren. Der Maintainer gab die Richtung vor und traf die Entscheidungen.
