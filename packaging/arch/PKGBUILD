@@ -1,0 +1,46 @@
+# Maintainer: Weegee <https://github.com/Weegee>
+# Packaging by Weegee, GPL-3.0-or-later. ntfy itself is Apache-2.0 or GPL-2.0.
+#
+# Packs the upstream binary of ntfy. The first source is the tarball of `make dist` (own files: Makefile,
+# sysusers); the contract of p94-repo needs it there.
+#
+# Trust: the SHA256 of every source is pinned below. prepare() also checks the download against the upstream
+# checksum list. Upstream publishes no signature and no attestation for its releases.
+
+pkgname=ntfysh
+_name=ntfy
+pkgver=2.39.0
+pkgrel=1
+pkgdesc='Send push notifications to your phone or desktop using PUT/POST (upstream binary)'
+arch=('x86_64')
+url='https://ntfy.sh'
+license=('Apache-2.0 OR GPL-2.0-only')
+makedepends=('libarchive')
+provides=("$_name=$pkgver")
+conflicts=("$_name" 'ntfysh-bin')
+backup=('etc/ntfy/server.yml' 'etc/ntfy/client.yml')
+options=('!strip' '!debug')
+_dir="${_name}_${pkgver}_linux_amd64"
+noextract=("$_dir.tar.gz")
+_url="https://github.com/binwiederhier/ntfy/releases/download/v$pkgver"
+source=("$pkgname-$pkgver.tar"
+        "$_dir.tar.gz::$_url/$_dir.tar.gz"
+        "$_name-v$pkgver-checksums.txt::$_url/checksums.txt")
+sha256sums=('e57ea16ad3ed159786cbd21f1024fb7d0c7ec7589fd06f9c2a1a26e4ff828335'
+            '42fa440d6a6fa141eb1a7e4ae410be9d47e42589401b861f68cfbb5d93b9c7bb'
+            '81e94013579fc88bbc731e32e93bd4c17277e1922a694f1f0f738ec25128d95e')
+
+prepare() {
+  # The download must match the upstream checksum list.
+  (cd "$srcdir" && grep " $_dir.tar.gz\$" "$_name-v$pkgver-checksums.txt" | sha256sum -c -)
+  install -d "$srcdir/upstream"
+  bsdtar -xf "$srcdir/$_dir.tar.gz" -C "$srcdir/upstream"
+}
+
+check() {
+  "$srcdir/upstream/$_dir/$_name" --version | grep -F "version $pkgver"
+}
+
+package() {
+  make -C "$srcdir/$pkgname-$pkgver" DESTDIR="$pkgdir" UPSTREAM="$srcdir/upstream/$_dir" install
+}
